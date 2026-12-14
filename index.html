@@ -1941,7 +1941,8 @@
     var h = '<table class="wide"><tr><th style="width:72px;">日期</th><th style="width:150px;">问题</th><th>分析与应对方案</th></tr>';
     rows.forEach(function(r){
       var md = r.date.slice(5).split('-');
-      h += '<tr><td>' + (+md[0]) + '/' + (+md[1]) + '</td><td><b>' + escS(r.question) + '</b></td><td>' + escS(r.answer) + '</td></tr>';
+      var ansHtml = (typeof r.answer === 'string' && r.answer.indexOf('<!--html-->') === 0) ? r.answer.slice(11) : escS(r.answer);
+      h += '<tr><td>' + (+md[0]) + '/' + (+md[1]) + '</td><td><b>' + escS(r.question) + '</b></td><td>' + ansHtml + '</td></tr>';
     });
     box.innerHTML = h + '</table>';
   }
