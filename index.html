@@ -237,9 +237,9 @@
   .works-best-track .work-card{flex:0 0 100%;}
   .works-best-track .work-card img{height:auto;max-height:52vh;object-fit:contain;}
   .works-month{font-size:14px;font-weight:700;margin:18px 0 10px;color:var(--ink);}
-  .works-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;}
+  .works-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;}
   .work-card{background:var(--card-bg);border:var(--card-border);border-radius:var(--radius);overflow:hidden;cursor:pointer;box-shadow:var(--card-shadow);}
-  .work-card img{width:100%;height:170px;object-fit:cover;display:block;background:var(--input-bg);}
+  .work-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--input-bg);}
   .work-body{padding:10px 12px 12px;}
   .work-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:5px;line-height:1.4;}
   .work-meta{font-size:12px;color:var(--sub);margin-bottom:6px;}
@@ -489,16 +489,17 @@
     table.recent-table,table.log-table{table-layout:fixed;}
     table.recent-table{width:465px !important;min-width:465px !important;}
     table.log-table{width:415px !important;min-width:415px !important;}
-    table.recent-table th:nth-child(1),table.recent-table td:nth-child(1){width:35px !important;}
+    table.recent-table th:nth-child(1),table.recent-table td:nth-child(1){width:46px !important;}
     table.recent-table th:nth-child(2),table.recent-table td:nth-child(2){width:80px;}
-    table.recent-table th:nth-child(3),table.recent-table td:nth-child(3){width:200px;}
-    table.recent-table th:nth-child(4),table.recent-table td:nth-child(4){width:150px;}
-    table.log-table th:nth-child(1),table.log-table td:nth-child(1){width:25px !important;}
+    table.recent-table th:nth-child(3),table.recent-table td:nth-child(3){width:269px;}
+    table.recent-table th:nth-child(4),table.recent-table td:nth-child(4){width:70px;}
+    table.log-table th:nth-child(1),table.log-table td:nth-child(1){width:34px !important;}
     table.log-table th:nth-child(2),table.log-table td:nth-child(2){width:40px !important;}
     table.log-table th:nth-child(1),table.log-table td:nth-child(1){padding:6px 1px !important;text-align:center;}
     table.log-table th:nth-child(2),table.log-table td:nth-child(2){padding:6px 2px !important;text-align:center;}
-    table.log-table th:nth-child(3),table.log-table td:nth-child(3){width:200px;}
-    table.log-table th:nth-child(4),table.log-table td:nth-child(4){width:150px;}
+    table.log-table th:nth-child(3),table.log-table td:nth-child(3){width:271px;}
+    table.log-table th:nth-child(4),table.log-table td:nth-child(4){width:70px;}
+    /* 手机端栏窄，宁可少留白也要把句子挤在一屏里 */
     /* 薄弱知识点：手机端垂直字段卡片 */
     #weakBoxCn table,#weakBoxMa table{display:block;}
     #weakBoxCn th,#weakBoxMa th{display:none;}
@@ -533,11 +534,71 @@
     #view-errors .subj-card h3{font-size:14px;font-weight:700;color:var(--ink);padding:8px 10px;background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;margin:0;line-height:1.5;}
     #view-errors .subj-card h3 .date-tag{font-size:12px;color:var(--sub);font-weight:400;}
     #view-errors .subj-card .arrow{display:inline;}
+    /* 考试 / 听算 / 成长：手机端改为字段卡片，避免宽表横向溢出 */
+    #examBoxCn table,#examBoxMa table,#mentalBox table,#mistakeExamBox table,
+    #growthLogBox table,#growthStatBox table{display:block;min-width:0;}
+    #examBoxCn th,#examBoxMa th,#mentalBox th,#mistakeExamBox th,
+    #growthLogBox th,#growthStatBox th{display:none;}
+    #examBoxCn tr,#examBoxMa tr,#mentalBox tr,#mistakeExamBox tr{display:block;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:var(--card-bg);}
+    #examBoxCn td,#examBoxMa td,#mentalBox td,#mistakeExamBox td{display:block;border:none;padding:2px 0;font-size:12.5px;color:var(--ink);line-height:1.7;}
+    #examBoxCn td::before,#examBoxMa td::before,#mentalBox td::before,#mistakeExamBox td::before{content:attr(data-label) '：';font-weight:700;color:var(--ink);}
+    #examBoxCn td:nth-child(2),#examBoxMa td:nth-child(2){font-size:14.5px;font-weight:700;margin:1px 0 4px;}
+    #examBoxCn td:nth-child(2)::before,#examBoxMa td:nth-child(2)::before{content:none;}
+    #examBoxCn td[colspan],#examBoxMa td[colspan],#mentalBox td[colspan],#mistakeExamBox td[colspan]{text-align:center;color:var(--sub);}
+    #examBoxCn td[colspan]::before,#examBoxMa td[colspan]::before,#mentalBox td[colspan]::before,#mistakeExamBox td[colspan]::before{content:none;}
+    /* 成长流水：一行元信息 + 正文 */
+    #growthLogBox tr{display:block;padding:9px 0;border-bottom:1px dashed var(--line);}
+    #growthLogBox tr:last-child{border-bottom:none;}
+    #growthLogBox td{display:inline;border:none;padding:0;font-size:12px;line-height:1.75;color:var(--sub);}
+    #growthLogBox td:nth-child(2){font-size:13px;font-weight:700;color:var(--ink);}
+    #growthLogBox td:nth-child(2)::before{content:' · ';font-weight:400;color:var(--sub);}
+    #growthLogBox td:nth-child(3)::before{content:' · ';font-weight:400;color:var(--sub);}
+    #growthLogBox td:nth-child(3) .badge{transform:scale(.92);transform-origin:left center;}
+    #growthLogBox td:nth-child(4){display:block;margin-top:3px;color:var(--ink);}
+    #growthLogBox td:nth-child(4)::before{content:none;}
+    /* 成长总览：习惯点 + 次数 + 状态 */
+    #growthStatBox tr{display:block;padding:8px 0;border-bottom:1px dashed var(--line);}
+    #growthStatBox td{display:inline;border:none;padding:0;font-size:12.5px;}
+    #growthStatBox td[data-label="习惯点"]{font-weight:700;}
+    #growthStatBox td[data-label="首次出现"]::before,#growthStatBox td[data-label="最近发生"]::before,
+    #growthStatBox td[data-label="次数"]::before,#growthStatBox td[data-label="状态"]::before{content:attr(data-label) ' ';color:var(--sub);font-weight:400;}
+    #growthStatBox td[data-label="首次出现"],#growthStatBox td[data-label="最近发生"]{display:none;}
   }
   /* ===== 图片附件：缩略图 + 点击放大 ===== */
   td.task-cell-td{vertical-align:top;display:flex;align-items:flex-start;gap:6px;min-width:0;}
   td.task-cell-td .task-cell{flex:1 1 auto;min-width:0;line-height:1.6;}
   td.task-cell-td .img-thumb{flex:0 0 auto;margin:2px 0 0 0;}
+/* 任务说明：粗体落地＋自动分段，长文不再糊成一团 */
+.task-desc{font-size:13px;line-height:1.9;color:var(--ink);max-width:720px;}
+.task-desc .p{display:block;position:relative;padding-left:13px;margin:0 0 11px;}
+.task-desc .p:last-child{margin-bottom:0;}
+.task-desc .p:before{content:'';position:absolute;left:0;top:.85em;width:4px;height:4px;border-radius:50%;background:#D2D2CD;}
+.task-desc .p:first-child:before{background:var(--accent);}
+.task-desc .p.li{padding-left:0;margin-bottom:8px;}
+.task-desc .p.li:before{display:none;}
+.task-desc .p.li + .p.li{margin-top:0;}
+.task-desc .p.lead{margin-bottom:4px;}   /* 「冒号引入行」紧跟下文，不再拉开一段 */
+.desc-sub{display:none;}                  /* 事项名小字前缀：仅手机端启用 */
+/* 表格内的长文本单元：复用任务说明的粗体＋分段，但更紧凑、不带圆点 */
+.task-desc.cell-desc{max-width:none;font-size:12.5px;line-height:1.75;}
+.task-desc.cell-desc .p{margin:0 0 6px;padding-left:0;}
+.task-desc.cell-desc .p:before{display:none;}
+.task-desc.cell-desc .p:last-child{margin-bottom:0;}
+/* ===== 手机端覆盖块：必须写在基础样式之后，否则同权重下被反超 ===== */
+@media (max-width:900px){
+  .task-desc{max-width:none;font-size:12.5px;line-height:1.78;}
+  .task-desc .p{margin:0 0 7px;padding-left:10px;}
+  .task-desc .p.li{margin-bottom:5px;}
+  .task-desc .p.lead{margin-bottom:3px;}
+  td .name-sub{display:none;}                       /* 学科列只留"语文/数学" */
+  .task-desc .desc-sub{display:block;font-size:11.5px;line-height:1.5;color:var(--sub);margin:0 0 3px;}
+}
+.task-desc b{font-weight:700;color:#141412;background:linear-gradient(transparent 68%,rgba(35,131,226,.14) 68%);padding:0 1px;}
+.name-sub{display:block;font-size:11.5px;line-height:1.55;color:var(--sub);font-weight:400;margin-top:3px;}
+/* 表格里的学科列只放学科名，事项名不再塞进这一窄列（任务列已有完整说明） */
+td .name-sub{display:none;}
+.alert-box .alert-line{padding:4px 0 6px;}
+.alert-box .alert-line + .alert-line{border-top:1px dashed rgba(0,0,0,.06);margin-top:4px;}
   .img-thumb{display:inline-flex;vertical-align:middle;margin:4px 4px 0 0;position:relative;}
   .img-thumb img{height:52px;width:auto;max-width:150px;border-radius:6px;border:1px solid var(--line);cursor:zoom-in;object-fit:cover;background:#fff;}
   .img-thumb .img-badge{position:absolute;left:0;top:0;font-style:normal;font-size:10px;line-height:1.2;padding:2px 5px;border-radius:6px 0 6px 0;color:#fff;pointer-events:none;z-index:1;font-weight:700;letter-spacing:0.5px;}
@@ -1015,7 +1076,7 @@
     if(!wrap) return;
     function scorePoints(subj){
       return examLog.filter(function(e){ return e.subject === subj && e.score !== '' && e.score != null; })
-        .map(function(e){ return {date:e.date, v:parseFloat(e.score), label:e.name, note:e.note || ''}; })
+        .map(function(e){ return {date:e.date, v:parseFloat(e.score), label:e.name, note:String(e.note || '').replace(/\*\*/g,'')}; })
         .sort(function(a,b){ return a.date < b.date ? -1 : 1; });
     }
     function chart(subj, points, extra){
@@ -1050,7 +1111,7 @@
     }
     var mathExtra = '<b>听算关键节点：</b><br>';
     (typeof mentalMathLog !== 'undefined' ? mentalMathLog : []).slice().sort(function(a,b){ return a.date < b.date ? -1 : 1; }).forEach(function(r){
-      mathExtra += '<span class="badge ok" style="margin:2px 4px 2px 0;">'+r.date.slice(5)+'</span>' + r.content + '：' + r.result + '<br>';
+      mathExtra += '<span class="badge ok" style="margin:2px 4px 2px 0;">'+r.date.slice(5)+'</span>' + stripMd(r.content) + '：' + stripMd(r.result) + '<br>';
     });
     var html = '<div style="display:flex;flex-wrap:wrap;gap:18px;">';
     html += chart('语文', scorePoints('语文'), '<b>近期重点：</b>gkh/zcs 拼读、zh ch sh r 书写、国学背诵。');
@@ -1135,13 +1196,13 @@
     if(hasData){
       h = '<div class="tb-scroll"><table class="today-tb"><tr><th style="width:50px;">序号</th><th style="width:88px;">任务</th><th>说明</th><th style="width:90px;">状态</th></tr>';
       tasks.forEach(function(t, idx){
-        h += '<tr><td>' + (idx + 1) + '</td><td>' + t.name + '</td><td class="task-cell-td"><span class="task-cell">' + t.desc + '</span>' + imgThumb(t.img) + '</td><td><span class="badge ' + t.status + '">' + t.statusText + '</span></td></tr>';
+        h += '<tr><td>' + (idx + 1) + '</td><td>' + fmtName(t.name) + '</td><td class="task-cell-td"><div class="task-desc">' + descSub(t.name) + fmtDesc(t.desc) + '</div>' + imgThumb(t.img) + '</td><td><span class="badge ' + t.status + '">' + t.statusText + '</span></td></tr>';
       });
       h += '</table></div>';
       var al = planAlert[key];
       if(al && al.length){
         h += '<div class="alert-box"><div class="alert-title">今日提醒</div>';
-        al.forEach(function(a){ h += '<div class="alert-line">· ' + a + '</div>'; });
+        al.forEach(function(a){ h += '<div class="alert-line task-desc">' + fmtDesc(a) + '</div>'; });
         h += '</div>';
       }
     } else {
@@ -1499,7 +1560,7 @@
     var tt = (taskDB[key] || []);
     var remain = tt.filter(function(t){ return t.status === 'todo' || t.status === 'warn' || t.status === 'no'; }).length;
     var wl = (writingLog && writingLog.length) ? writingLog[0] : null;
-    var lz = wl ? escHTML(wl.content.slice(0, 16)) : '未开始';
+    var lz = wl ? escHTML(wl.content.replace(/\*\*/g, '').slice(0, 16)) : '未开始';
     var sun = new Date(now);
     sun.setDate(now.getDate() + ((7 - now.getDay() + 7) % 7));
     if(now.getDay() === 0 && now.getHours() >= 21){ sun.setDate(sun.getDate() + 7); }
@@ -1559,7 +1620,7 @@
     var rows = buildRecent().slice(0, 10);
     var h = '<table class="wide recent-table"><tr><th style="width:50px;">日期</th><th style="width:88px;">学科</th><th>任务</th><th style="width:90px;">状态</th></tr>';
     rows.forEach(function(t){
-      h += '<tr><td>' + t.date + '</td><td>' + t.subj + '</td><td class="task-cell-td"><span class="task-cell">' + t.task + '</span>' + imgThumb(t.img) + '</td><td><span class="badge ' + t.status + '">' + t.statusText + '</span></td></tr>';
+      h += '<tr><td>' + t.date + '</td><td>' + fmtName(t.subj) + '</td><td class="task-cell-td"><div class="task-desc">' + descSub(t.subj) + fmtDesc(t.task) + '</div>' + imgThumb(t.img) + '</td><td><span class="badge ' + t.status + '">' + t.statusText + '</span></td></tr>';
     });
     box.innerHTML = h + '</table>';
   }
@@ -1591,7 +1652,7 @@
     if(tasks.length){
       h = '<div class="rec">';
       tasks.forEach(function(t){
-        h += '<li><span class="tag">' + t.name + '</span>' + t.desc + '</li>';
+        h += '<li><span class="tag">' + t.name + '</span><div class="task-desc">' + fmtDesc(t.desc) + '</div></li>';
       });
       h += '<li><span class="tag">说明</span>日期自动更新，具体安排以当天老师通知为准</li></div>';
     } else {
@@ -1616,35 +1677,37 @@
     Object.keys(taskRec).forEach(function(k){ keySet[k] = 1; });
     var keys = Object.keys(keySet).sort().reverse();
     var h = '';
-    keys.forEach(function(k){
+    keys.forEach(function(k, ki){
       var d = new Date(+k.slice(0,4), +k.slice(5,7) - 1, +k.slice(8,10));
       var tag = '周' + weeksCn[d.getDay()];
       var tasks = taskDB[k] || [];
-      h += '<div class="card open" data-fold data-date="' + k + '">';
+      /* 默认只展开最近 2 天（日期倒序的第 1、2 张卡片），更早的默认折叠：缩略图按需加载 */
+      var foldCls = (ki < 2) ? 'open' : 'closed';
+      h += '<div class="card ' + foldCls + '" data-fold data-date="' + k + '">';
       h += '<h3>' + k + ' <span class="date-tag">' + tag + '</span><span class="arrow">▸</span></h3><div class="body">';
       if(tasks.length){
-        h += '<div class="tb-scroll"><table class="wide log-table"><tr><th style="width:50px;">序号</th><th style="width:88px;">学科</th><th>任务</th><th style="width:90px;">状态</th></tr>';
+        h += '<div class="tb-scroll"><table class="wide log-table"><tr><th style="width:50px;">序号</th><th style="width:104px;">学科</th><th>任务</th><th style="width:90px;">状态</th></tr>';
         tasks.forEach(function(t, idx){
-          h += '<tr><td>' + (idx + 1) + '</td><td>' + t.name + '</td><td class="task-cell-td"><span class="task-cell">' + t.desc + '</span>' + imgThumb(t.img) + '</td><td><span class="badge ' + t.status + '">' + t.statusText + '</span></td></tr>';
+          h += '<tr><td>' + (idx + 1) + '</td><td>' + fmtName(t.name) + '</td><td class="task-cell-td"><div class="task-desc">' + descSub(t.name) + fmtDesc(t.desc) + '</div>' + imgThumb(t.img) + '</td><td><span class="badge ' + t.status + '">' + t.statusText + '</span></td></tr>';
         });
         h += '</table></div>';
       }
       var pa = planAlert[k];
       if(pa && pa.length){
         h += '<div class="alert-box"><div class="alert-title">任务提醒（布置时）</div>';
-        pa.forEach(function(a){ h += '<div class="alert-line">· ' + a + '</div>'; });
+        pa.forEach(function(a){ h += '<div class="alert-line task-desc">' + fmtDesc(a) + '</div>'; });
         h += '</div>';
       }
       var rec = taskRec[k];
       if(rec && rec.length){
         h += '<div class="rec">';
-        rec.forEach(function(r){ h += '<li>' + r + '</li>'; });
+        rec.forEach(function(r){ h += '<li class="task-desc">' + fmtDesc(r) + '</li>'; });
         h += '</div>';
       }
       var da = doneAlert[k];
       if(da && da.length){
         h += '<div class="alert-box done"><div class="alert-title">完成提醒总结</div>';
-        da.forEach(function(a){ h += '<div class="alert-line">· ' + a + '</div>'; });
+        da.forEach(function(a){ h += '<div class="alert-line task-desc">' + fmtDesc(a) + '</div>'; });
         h += '</div>';
       }
       var revKey = (+k.slice(5,7)) + '月' + (+k.slice(8,10)) + '日';
@@ -1672,12 +1735,12 @@
       var box = document.getElementById(boxId);
       if(!box) return;
       var list = rows.filter(function(e){ return e.subject === subject; });
-      var h = '<table class="wide"><tr><th style="width:84px;">日期</th><th>考试名称</th><th style="width:72px;">类型</th><th style="width:130px;">范围</th><th style="width:80px;">满分</th><th style="width:68px;">成绩</th><th style="width:76px;">状态</th><th>复盘备注</th></tr>';
+      var h = '<table class="wide"><tr><th style="width:84px;">日期</th><th style="width:150px;">考试名称</th><th style="width:80px;">类型</th><th style="width:172px;">范围</th><th style="width:50px;">满分</th><th style="width:88px;">成绩</th><th style="width:70px;">状态</th><th>复盘备注</th></tr>';
       if(!list.length){
         h += '<tr><td colspan="8" style="color:var(--sub);text-align:center;padding:22px 10px;">' + emptyText + '</td></tr>';
       } else {
         list.forEach(function(e){
-          h += '<tr><td>' + e.date + '</td><td>' + e.name + '</td><td>' + e.type + '</td><td>' + e.scope + '</td><td>' + e.full + '</td><td>' + (e.score || '—') + '</td><td><span class="badge ' + (e.status === '已完成' ? 'ok' : 'todo') + '">' + e.status + '</span></td><td>' + (e.note || '') + '</td></tr>';
+          h += '<tr><td data-label="日期">' + e.date + '</td><td data-label="考试名称">' + stripMd(e.name) + '</td><td data-label="类型">' + stripMd(e.type) + '</td><td data-label="范围"><div class="task-desc cell-desc">' + fmtDesc(e.scope) + '</div></td><td data-label="满分">' + (e.full || '—') + '</td><td data-label="成绩">' + (e.score || '—') + '</td><td data-label="状态"><span class="badge ' + (e.status === '已完成' ? 'ok' : 'todo') + '">' + e.status + '</span></td><td data-label="复盘备注"><div class="task-desc cell-desc">' + fmtDesc(e.note || '') + '</div></td></tr>';
         });
       }
       box.innerHTML = h + '</table>';
@@ -1693,7 +1756,7 @@
         mh += '<tr><td colspan="4" style="color:var(--sub);text-align:center;padding:22px 10px;">暂无听算/口算训练记录</td></tr>';
       } else {
         mRows.forEach(function(r){
-          mh += '<tr><td>' + r.date + '</td><td>' + r.content + '</td><td>' + r.result + '</td><td>' + (r.note || '') + imgThumb(r.img) + '</td></tr>';
+          mh += '<tr><td data-label="日期">' + r.date + '</td><td data-label="训练内容"><div class="task-desc cell-desc">' + fmtDesc(r.content) + '</div></td><td data-label="结果"><div class="task-desc cell-desc">' + fmtDesc(r.result) + '</div></td><td data-label="备注"><div class="task-desc cell-desc">' + fmtDesc(r.note || '') + '</div>' + imgThumb(r.img) + '</td></tr>';
         });
       }
       mentalBox.innerHTML = mh + '</table>';
@@ -1708,7 +1771,7 @@
         lh += '<tr><td colspan="3" style="color:var(--sub);text-align:center;padding:22px 10px;">暂无错题联动记录</td></tr>';
       } else {
         recent.forEach(function(r){
-          lh += '<tr><td>' + r.date + '</td><td>' + r.subject + '·' + r.point + '</td><td>' + r.content + '<br><span style="color:var(--sub);font-size:12px;">订正：' + r.corrected + '</span></td></tr>';
+          lh += '<tr><td data-label="日期">' + r.date + '</td><td data-label="知识点">' + stripMd(r.subject + '·' + r.point) + '</td><td data-label="错题与订正"><div class="task-desc cell-desc">' + fmtDesc(r.content + '\n订正：' + r.corrected) + '</div></td></tr>';
         });
       }
       linkBox.innerHTML = lh + '</table>';
@@ -1739,12 +1802,12 @@
       var dupN = 0;
       for(var p in dupPoints){ if(dupPoints[p] > 1) dupN++; }
       if(el) el.textContent = '累计 ' + rows.length + ' 道 · 本周 ' + weekCount + ' 道 · 重复出错知识点 ' + dupN + ' 个';
-      var h = '<table class="wide"><tr><th style="width:72px;">日期</th><th style="width:130px;">知识点</th><th style="width:280px;">错题内容</th><th style="width:150px;">错误原因</th><th style="width:110px;">订正</th><th style="width:60px;">复现</th></tr>';
+      var h = '<table class="wide"><tr><th style="width:72px;">日期</th><th style="width:148px;">知识点</th><th style="width:238px;">错题内容</th><th style="width:188px;">错误原因</th><th style="width:168px;">订正</th><th style="width:120px;">复现</th></tr>';
       if(!rows.length){
         h += '<tr><td colspan="6" style="color:var(--sub);text-align:center;padding:22px 10px;">暂无错题记录 · 发现错题时告诉我内容，我来登记归类</td></tr>';
       } else {
         rows.forEach(function(r){
-          h += '<tr><td data-label="日期">' + r.date + '</td><td data-label="知识点">' + r.point + '</td><td data-label="错题内容">' + r.content + '</td><td data-label="错误原因">' + r.reason + '</td><td data-label="订正">' + r.corrected + '</td><td data-label="复现">' + r.repeat + '</td></tr>';
+          h += '<tr><td data-label="日期">' + r.date + '</td><td data-label="知识点">' + stripMd(r.point) + '</td><td data-label="错题内容"><div class="task-desc cell-desc">' + fmtDesc(r.content) + '</div></td><td data-label="错误原因"><div class="task-desc cell-desc">' + fmtDesc(r.reason) + '</div></td><td data-label="订正"><div class="task-desc cell-desc">' + fmtDesc(r.corrected) + '</div></td><td data-label="复现"><div class="task-desc cell-desc">' + fmtDesc(r.repeat) + '</div></td></tr>';
         });
       }
       box.innerHTML = h + '</table>';
@@ -1886,7 +1949,7 @@
     if(!names.length){
       sb.innerHTML = '<div class="empty"><b>暂无成长记录</b><span>每日复盘与家长反馈中的好习惯与注意事项会自动归入此板块</span></div>';
     } else {
-      var h = '<table><tr><th>习惯点</th><th style="width:100px;">首次出现</th><th style="width:100px;">最近发生</th><th style="width:80px;">次数</th><th style="width:90px;">状态</th></tr>';
+      var h = '<table><tr><th style="width:150px;">习惯点</th><th style="width:100px;">首次出现</th><th style="width:100px;">最近发生</th><th style="width:80px;">次数</th><th style="width:90px;">状态</th></tr>';
       names.sort(function(a,b){
         var la = groups[a][groups[a].length - 1].date, lb2 = groups[b][groups[b].length - 1].date;
         return la < lb2 ? 1 : -1;
@@ -1901,7 +1964,7 @@
         var lastGood = last.type === 'good';
         var state = lastGood ? (cnt >= 3 ? '已养成' : '养成中') : '需加强';
         var badge = lastGood ? (cnt >= 3 ? 'ok' : 'doing') : 'warn';
-        h += '<tr><td>' + nm + '</td><td>' + fd + '</td><td>' + lds + '</td><td>' + cnt + '</td><td><span class="badge ' + badge + '">' + state + '</span></td></tr>';
+        h += '<tr><td data-label="习惯点">' + nm + '</td><td data-label="首次出现">' + fd + '</td><td data-label="最近发生">' + lds + '</td><td data-label="次数">' + cnt + '</td><td data-label="状态"><span class="badge ' + badge + '">' + state + '</span></td></tr>';
       });
       sb.innerHTML = h + '</table>';
     }
@@ -1922,10 +1985,10 @@
       var arr = months[mk];
       h2 += '<div class="card month' + (mi === 0 ? '' : ' closed') + '" data-fold>';
       h2 += '<h3>' + (+mk.slice(0,4)) + '年' + (+mk.slice(5,7)) + '月 <span class="date-tag">' + arr.length + ' 条</span><span class="arrow">▸</span></h3>';
-      h2 += '<div class="body"><table class="wide"><tr><th style="width:72px;">日期</th><th style="width:90px;">习惯点</th><th style="width:64px;">类型</th><th>记录</th></tr>';
+      h2 += '<div class="body"><table class="wide"><tr><th style="width:72px;">日期</th><th style="width:130px;">习惯点</th><th style="width:62px;">类型</th><th>记录</th></tr>';
       arr.forEach(function(r){
         var md = r.date.slice(5).split('-');
-        h2 += '<tr><td>' + (+md[0]) + '/' + (+md[1]) + '</td><td>' + r.name + '</td><td><span class="badge ' + (r.type === 'good' ? 'ok' : 'warn') + '">' + (r.type === 'good' ? '进步' : '注意') + '</span></td><td>' + r.note + imgThumb(r.img) + '</td></tr>';
+        h2 += '<tr><td data-label="日期">' + (+md[0]) + '/' + (+md[1]) + '</td><td data-label="习惯点">' + escS(r.name) + '</td><td data-label="类型"><span class="badge ' + (r.type === 'good' ? 'ok' : 'warn') + '">' + (r.type === 'good' ? '进步' : '注意') + '</span></td><td data-label="记录"><div class="task-desc cell-desc">' + fmtDesc(r.note) + '</div>' + imgThumb(r.img) + '</td></tr>';
       });
       h2 += '</table></div></div>';
     });
@@ -1948,6 +2011,74 @@
   }
 
   function escS(t){ return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  /* 缩略图映射：images/x/y.jpg -> thumbs/x/y.jpg；灯箱仍用原图 */
+  function thumbOf(p){ p = String(p == null ? '' : p); if(!p) return p; return p.indexOf('images/') === 0 ? 'thumbs/' + p.slice(7) : p; }
+  /* 兜底：某张缩略图尚未生成时自动回退到原图，不留裂图 */
+  window.fbFix = function(el){ el.onerror = null; el.src = el.src.replace(/thumbs\//, 'images/'); };
+  /* 任务说明排版：**粗体** -> <b>；按粗体段切段，完全没有粗体时长文按分号断句 */
+  var RE_LIST = /([^\n\s\d、，,．.（）()])(\s*)((?:\d{1,2}[.．](?!\d)|[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳]))/g;
+  var RE_LIST_LEAD = /^\s*(?:\d{1,2}[.．](?!\d)|[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳])/;
+  function fmtDesc(t){
+    var s = String(t == null ? '' : t);
+    if(!s) return '';
+    s = s.replace(RE_LIST, '$1\n$2$3');            /* 序号（1. 2. ① ②）一律另起一行 */
+    s = s.replace(/([。！？；…!?;])(?=[^\n）)」』"”’】／/、，…*])/g, '$1\n');   /* 句号/分号收尾后，建议另起一行 */
+    var parts = s.split('**'), paras = [], cur = '', curRaw = '';
+    function flush(){
+      if(curRaw.replace(/\s/g, '')){ paras.push({h: cur, li: RE_LIST_LEAD.test(curRaw.trim()), lead: /[：:]$/.test(curRaw.trim())}); }
+      cur = ''; curRaw = '';
+    }
+    for(var i = 0; i < parts.length; i++){
+      var txt = parts[i];
+      if(!txt) continue;
+      var bold = (i % 2 === 1);
+      var lines = txt.split('\n');
+      for(var li = 0; li < lines.length; li++){
+        var seg = lines[li];
+        if(li > 0) flush();
+        if(!seg) continue;
+        if(curRaw.trim() && seg.trim()){
+          var plain = curRaw.trim();
+          var emojiLead = /^[\u2600-\u27BF\u2B00-\u2BFF\uFE0F\uD83C-\uDBFF]/.test(seg.trim());
+          if(/[。！？；：!?;:]$/.test(plain) || emojiLead || RE_LIST_LEAD.test(seg.trim())) flush();
+        }
+        cur += bold ? '<b>' + escS(seg) + '</b>' : escS(seg);
+        curRaw += seg;
+      }
+    }
+    flush();
+    if(paras.length === 1 && s.length > 80 && paras[0].h.indexOf('；') > -1){
+      var segs = paras[0].h.split('；'), out = [];
+      segs.forEach(function(x, k){
+        x = x.trim();
+        if(!x) return;
+        out.push({h: x + (k < segs.length - 1 ? '；' : ''), li: false});
+      });
+      if(out.length > 1) paras = out;
+    }
+    return paras.map(function(p){ return '<span class="p' + (p.li ? ' li' : '') + (p.lead ? ' lead' : '') + '">' + p.h + '</span>'; }).join('');
+  }
+  /* 学科列：'语文·日积月累抄写两遍' 拆成 学科 + 事项 两行 */
+  /* 学科列：'语文·日积月累抄写两遍' 或 '明日提醒：合唱比赛穿冬季校服' 拆成 学科 + 事项 */
+  /* 短字段（名称/类型/知识点）里的 ** 标记：直接去掉，避免星号外露 */
+  function stripMd(t){ return escS(String(t == null ? '' : t).replace(/\*\*/g, '')); }
+  function splitName(n){
+    var s = String(n == null ? '' : n), i = s.indexOf('·');
+    if(i > 0) return [s.slice(0, i), s.slice(i + 1)];
+    var j = s.indexOf('：');
+    if(j > 0 && j <= 6) return [s.slice(0, j), s.slice(j + 1)];
+    return [s, ''];
+  }
+  function fmtName(n){
+    var p = splitName(n);
+    if(!p[1]) return escS(p[0]);
+    return '<b>' + escS(p[0]) + '</b><span class="name-sub">' + escS(p[1]) + '</span>';
+  }
+  /* 手机端：学科列只留"语文/数学"，事项名缩成任务行首的小字 */
+  function descSub(n){
+    var p = splitName(n);
+    return p[1] ? '<span class="desc-sub">' + escS(p[1]) + '</span>' : '';
+  }
   var worksFilter = 'all';
   var worksList = [];
   function renderWorks(){
@@ -1966,13 +2097,13 @@
     filtered.forEach(function(r){ var m = r.date.slice(0,7); if(!groups[m]) groups[m]=[]; groups[m].push(r); });
     var months = Object.keys(groups).sort().reverse();
     function card(r){
-      return '<div class="work-card" data-img="'+escS(r.img)+'" data-title="'+escS(r.title)+'" data-note="'+escS(r.note||'')+'"><img src="'+escS(r.img)+'" alt="'+escS(r.title)+'"/><div class="work-body"><div class="work-tag">'+escS(r.category)+'</div><div class="work-title">'+escS(r.title)+'</div><div class="work-meta">'+escS(r.date)+'</div><div class="work-note">'+escS(r.note||'')+'</div></div></div>';
+      return '<div class="work-card" data-img="'+escS(r.img)+'" data-title="'+escS(r.title)+'" data-note="'+escS(r.note||'')+'"><img loading="lazy" decoding="async" src="'+escS(thumbOf(r.img))+'" alt="'+escS(r.title)+'" onerror="fbFix(this)"/><div class="work-body"><div class="work-tag">'+escS(r.category)+'</div><div class="work-title">'+escS(r.title)+'</div><div class="work-meta">'+escS(r.date)+'</div><div class="work-note">'+escS(r.note||'')+'</div></div></div>';
     }
     var html = chips;
     if(best.length){
       var bestCards = best.map(card);
       var trackHtml = bestCards[bestCards.length - 1] + bestCards.join('') + bestCards[0];
-      html += '<div class="works-best"><div class="works-best-head"><div class="works-best-title">代表作品</div></div><div class="works-best-layout"><div class="works-best-viewport"><div class="works-best-track">' + trackHtml + '</div><div class="works-best-dots"></div><div class="works-best-nav"><button type="button" data-dir="1" title="上一张">‹</button><button type="button" data-dir="-1" title="下一张">›</button></div></div><aside class="works-profile"><div class="works-profile-head"><img class="works-profile-avatar" src="images/profile/avatar.jpg" alt="韩长歌头像"></div><div class="works-profile-card"><h4>韩长歌</h4><div class="meta" style="margin:0 0 8px;">一年级新生 · 2026年9月1日入学</div><div class="tags"><span>美术创作</span><span>运动会60米季军</span><span>拼音书写</span><span>数学练习</span></div><p style="margin:12px auto 0;max-width:88%;font-size:13px;line-height:1.8;color:var(--ink);text-align:center;">在秋季运动会上努力拼搏，获得60米季军；<br>积极参加国庆主题绘画、<br>革命英雄人物绘画；<br>拼音小页与数学课堂练习保持全对。</p></div></aside></div></div>';
+      html += '<div class="works-best"><div class="works-best-head"><div class="works-best-title">代表作品</div></div><div class="works-best-layout"><div class="works-best-viewport"><div class="works-best-track">' + trackHtml + '</div><div class="works-best-dots"></div><div class="works-best-nav"><button type="button" data-dir="1" title="上一张">‹</button><button type="button" data-dir="-1" title="下一张">›</button></div></div><aside class="works-profile"><div class="works-profile-head"><img class="works-profile-avatar" src="thumbs/profile/avatar.jpg" alt="韩长歌头像"></div><div class="works-profile-card"><h4>韩长歌</h4><div class="meta" style="margin:0 0 8px;">一年级新生 · 2026年9月1日入学</div><div class="tags"><span>美术创作</span><span>运动会60米季军</span><span>拼音书写</span><span>数学练习</span></div><p style="margin:12px auto 0;max-width:88%;font-size:13px;line-height:1.8;color:var(--ink);text-align:center;">在秋季运动会上努力拼搏，获得60米季军；<br>积极参加国庆主题绘画、<br>革命英雄人物绘画；<br>拼音小页与数学课堂练习保持全对。</p></div></aside></div></div>';
     }
     if(!filtered.length){
       html += '<div class="empty" style="padding:34px 10px;"><b>暂无作品</b><span>完成作业后，可把有代表性的书写、数学、语文或美术作品选入这里。</span></div>';
@@ -2074,7 +2205,7 @@
       + '<button type="button" data-z="actual" title="1:1原始大小">1:1</button>'
       + '<button type="button" data-z="fit" title="适应窗口">适应</button>'
       + '</div>'
-      + '<div class="work-stage"><div class="work-img-wrap"><img src="'+escS(w.img)+'" alt="'+escS(w.title)+'"/></div></div>'
+      + '<div class="work-stage"><div class="work-img-wrap"><img loading="lazy" decoding="async" src="'+escS(thumbOf(w.img))+'" alt="'+escS(w.title)+'" onerror="fbFix(this)"/></div></div>'
       + '<h3>'+escS(w.title)+'</h3><p>'+escS(w.note||'')+'</p></div>';
     var img = m.querySelector('img');
     var wrap = m.querySelector('.work-img-wrap');
@@ -2085,6 +2216,15 @@
     var noteEl = m.querySelector('p');
     var scale = 0;
     var idx = startIdx;
+    /* 大图：先用缩略图占位（秒出），原图加载完成再替换，保证放大/1:1 是清晰的原始分辨率 */
+    function loadFull(el, path, title){
+      el.setAttribute('data-want', path);
+      el.src = thumbOf(path);
+      if(title != null) el.alt = title;
+      var f = new Image();
+      f.onload = function(){ if(el.getAttribute('data-want') === path) el.src = path; };
+      f.src = path;
+    }
     function applyZoom(){
       if(scale === 0){
         img.style.cssText = '';
@@ -2112,8 +2252,7 @@
     function showWork(i){
       idx = (i + worksList.length) % worksList.length;
       var cur = worksList[idx] || w;
-      img.src = cur.img;
-      img.alt = cur.title;
+      loadFull(img, cur.img, cur.title);
       titleEl.textContent = cur.title;
       noteEl.textContent = cur.note || '';
       scale = 0;
@@ -2122,6 +2261,7 @@
       applyZoom();
     }
     applyZoom();
+    loadFull(img, w.img, w.title);
     m.querySelectorAll('.work-toolbar button[data-z]').forEach(function(btn){
       btn.addEventListener('click', function(){
         var z = btn.getAttribute('data-z');
@@ -2257,7 +2397,7 @@
       var cls = label === '参考' ? 'ref' : (label === '完成' ? 'done' : '');
       h += '<span class="img-thumb" data-imgs="' + g + '" data-idx="' + i + '" title="点击查看大图">'
          + (label ? '<i class="img-badge ' + cls + '">' + label + '</i>' : '')
-         + '<img src="' + src + '" alt="附件图"></span>';
+         + '<img loading="lazy" decoding="async" src="' + escS(thumbOf(src)) + '" alt="附件图" onerror="fbFix(this)"></span>';
     });
     return h;
   }
