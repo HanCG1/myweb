@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学习周报</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%232383E2%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2734%27 text-anchor=%27middle%27 fill=%27white%27%3E周%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#FFFFFF;--bg-sub:#F7F7F5;--ink:#37352F;--sub:#787774;--line:#E9E9E7;--accent:#2383E2;--accent-soft:#EBF3FB;--card-bg:#FFFFFF;--radius:10px;--shadow:0 1px 2px rgba(0,0,0,.05);--ok:#52C41A;--warn:#FAAD14;--err:#EA6668;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'PingFang SC','Microsoft YaHei',-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:14px;padding:28px 16px 60px;}
+.wrap{max-width:880px;margin:0 auto;}
+.head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px;}
+.head h1{font-size:26px;font-weight:700;}.head h1 small{font-size:13px;color:var(--sub);font-weight:400;margin-left:8px;}
+.head .meta{font-size:12.5px;color:var(--sub);text-align:right;}
+.pill{display:inline-block;font-size:11.5px;padding:2px 10px;border-radius:20px;background:var(--accent-soft);color:var(--accent);font-weight:600;margin-left:8px;vertical-align:2px;}
+.summary{background:linear-gradient(135deg,#EBF3FB,#F7FBFF);border:1px solid #D6E7F8;border-radius:var(--radius);padding:16px 18px;margin-bottom:20px;}
+.summary .tag{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:2px;margin-bottom:4px;}
+.summary p{font-size:14.5px;}.summary b{color:var(--accent);}
+.sec-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;margin:28px 0 12px;}
+.sec-title .no{width:22px;height:22px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center;flex:none;}
+.sec-title small{color:var(--sub);font-weight:400;font-size:12.5px;}
+.card{background:var(--card-bg);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;}
+.ov-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+.ov-name{flex:none;width:52px;font-size:13px;font-weight:600;padding-top:1px;}
+.ov-main{flex:1;min-width:0;}
+.ov-bar{height:10px;background:#EEEEEC;border-radius:6px;overflow:hidden;}
+.ov-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#2383E2,#5AA6F5);}
+.ov-fill.warn{background:linear-gradient(90deg,#F0A92E,#FAC863);}.ov-fill.err{background:linear-gradient(90deg,#E05C60,#F0868A);}
+.ov-num{font-size:12.5px;color:var(--sub);margin-top:2px;}.ov-num b{color:var(--ink);font-size:13.5px;}
+.ov-sub{font-size:12px;color:var(--sub);margin:-4px 0 10px 62px;}
+.q{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-left:4px;font-weight:600;}
+.chart{display:flex;align-items:flex-end;gap:14px;height:180px;padding:6px 4px 0;border-bottom:1px solid var(--line);margin-top:14px;}
+.bar-col{flex:1;position:relative;height:100%;}.bar{position:absolute;left:50%;transform:translateX(-50%);bottom:42px;width:44px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#5AA6F5,#2383E2);}
+.bar.warn{background:linear-gradient(180deg,#FAC863,#F0A92E);}.bar.err{background:linear-gradient(180deg,#F0868A,#E05C60);}
+.bar-label{position:absolute;left:50%;transform:translateX(-50%);bottom:0;font-size:11px;color:var(--sub);white-space:nowrap;}
+.bar-num{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;font-size:11px;color:var(--sub);}
+.sleep{position:relative;height:120px;margin-top:16px;padding-bottom:26px;border-bottom:1px solid var(--line);}
+.sleep .yline{position:absolute;left:0;right:0;font-size:10.5px;color:var(--sub);}.sleep .yline span{background:var(--bg);padding-right:6px;}
+.sleep-line{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;}
+.dot{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--err);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transform:translate(-50%,50%);}.dot .t{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--sub);white-space:nowrap;}
+.sleep .goal{position:absolute;left:0;right:0;border-top:2px dashed var(--accent);}.sleep .goal-tag{position:absolute;bottom:-28px;left:0;font-size:10.5px;color:var(--accent);}
+.hab{display:grid;grid-template-columns:1fr 1fr;gap:14px;}.hab .card h4{font-size:14px;font-weight:700;margin-bottom:8px;}.hab .keep h4{color:var(--ok);}.hab .fix h4{color:var(--err);}
+.hab li{list-style:none;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line);}.hab li:last-child{border-bottom:none;}
+.hab .keep li::before{content:'✓';position:absolute;left:2px;color:var(--ok);font-weight:700;}.hab .fix li::before{content:'!';position:absolute;left:2px;color:var(--err);font-weight:700;}
+.hab li{position:relative;padding-left:20px;}
+.weak{display:grid;grid-template-columns:1fr 1fr;gap:14px;}.weak-card{border-radius:var(--radius);padding:14px 16px;border:1px solid;}.weak-card.hot{background:#FDF1F1;border-color:#F3C2C4;}.weak-card.ok{background:#F2FAEE;border-color:#CDE8BE;}.weak-card.plain{background:#F7F7F5;border-color:#E2E2DF;}
+.weak-card h4{font-size:14px;font-weight:700;margin-bottom:6px;}.weak-card.hot h4{color:#C93C40;}.weak-card.ok h4{color:#389E0D;}.weak-card p{font-size:12.8px;}.weak-card .why{margin-top:6px;font-size:12px;color:var(--sub);}.weak-card .why b{color:var(--ink);}
+.plain-list{list-style:none;}.plain-list li{font-size:13px;padding:6px 0 6px 22px;position:relative;border-bottom:1px dashed var(--line);}.plain-list li:last-child{border-bottom:none;}.plain-list li::before{content:'★';position:absolute;left:2px;color:var(--warn);}
+.ins{background:var(--card-bg);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow);}.ins h4{font-size:14.5px;font-weight:700;margin-bottom:8px;}.ins .row{display:flex;gap:8px;font-size:13px;padding:3px 0;}.ins .k{flex:none;font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent);}
+.todo li{list-style:none;display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-bottom:1px dashed var(--line);font-size:13.5px;}.todo li:last-child{border-bottom:none;}.p{flex:none;width:34px;text-align:center;font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 0;margin-top:2px;}.p1{background:#C93C40;color:#fff;}.p2{background:#F0A92E;color:#fff;}.p3{background:var(--accent-soft);color:var(--accent);}
+.advice{background:linear-gradient(135deg,#F7FBF5,#EFF8EC);border:1px solid #D5E8CC;border-radius:var(--radius);padding:16px 18px;margin-top:28px;}.advice .tag{font-size:12px;color:#389E0D;font-weight:700;letter-spacing:2px;margin-bottom:6px;}.advice p{font-size:13.8px;margin-top:6px;}.advice b{color:#2E7D32;}
+.foot{margin-top:34px;text-align:center;color:#B5B5B0;font-size:12px;}.foot a{color:var(--accent);text-decoration:none;font-weight:600;}
+@media(max-width:640px){.hab,.weak{grid-template-columns:1fr;}.chart{gap:6px;}.bar{width:18px;}}
+</style>
+</head>
+<body><div class="wrap">
+<div class="head"><h1>学习周报 <span class="pill">第16周</span><small>韩长歌 · 一年级</small></h1><div class="meta">12.14 — 12.20（12月第3周）</div></div>
+
+<div class="summary"><div class="tag">核心结论</div><p>本周是"<b>高分与漏步并存</b>"的一周。12/14 一单元测试 <b>100 分</b>且卷面有她自己圈画的关键词；12/16 <b>同日两张卷子 100 分</b>（语文第六单元、数学单元达标检测二）＋老师表扬信，还上台演了《龟兔赛跑》的小鸟裁判；12/17 在校两份卷子"卷面很干净，除写话外全对"。学业线在爬。但同时露出三条硬线：①错题从"不会"转向"<b>算完就停</b>"——12/14 漏符号 2 处、12/17 14−3○12、12/18 0+4=□−4，三次同一个动作缺失；②拼音暴露真实分界——<b>有范字时 13 个字声调全对，自己写话时"蓝"写成 lǎn</b>；③<b>连续三天 22:20 入睡</b>，而这三天作业都在学校写完了——晚睡与作业量无关。更值得记的一句：<b>"当天会、隔天不会"出现了两次</b>（△○□ 思维题、0+4=□−4），说明本周那些"全对"里有一部分是带着提示的。</p></div>
+
+<div class="sec-title"><span class="no">1</span>任务完成概览<small>按学科统计 · 12/14–12/18 五天均有布置与反馈，12/19–12/20 周末无记录</small></div>
+<div class="card">
+<div class="ov-row"><span class="ov-name">语文</span><div class="ov-main"><div class="ov-bar"><div class="ov-fill" style="width:95%"></div></div><div class="ov-num"><b>5/5 天完成 · 两场 100 分 · 听写两轮全对</b></div></div></div><div class="ov-sub">12/14 生字 5 字＋练字 8 字；12/15 四个偏旁（双耳旁／国字框／横斜钩／门字框）各 1 行；12/16《影子》生字 4 字 3321＋听写三组全对＋第六单元 100 分；12/17 听写全对＋看图写话抄写＋独立口述第二版＋生字本 13 字声调全对；12/18《两件宝》3321＋两音两字两词 9 字。</div>
+<div class="ov-row"><span class="ov-name">数学</span><div class="ov-main"><div class="ov-bar"><div class="ov-fill warn" style="width:70%"></div></div><div class="ov-num"><b>两场 100 分，但日常单页错题 2→1→1→3→4</b></div></div></div><div class="ov-sub">12/14 一单元卷 100 分、第64页漏符号 2 处、口算 10 道全对；12/15 第55页错 1 题（邻居）、第56页全对；12/16 第69/70页错 1 题、口算 30 题全红勾、单元达标检测二 100 分；12/17 三张单页 3 处红叉＋2 处空缺；12/18 错 2＋漏 1＋"0+4=0−4"＋思维题需提示。</div>
+<div class="ov-row"><span class="ov-name">练字</span><div class="ov-main"><div class="ov-bar"><div class="ov-fill warn" style="width:80%"></div></div><div class="ov-num"><b>4/5 天</b>（12/18 未完成）</div></div></div><div class="ov-sub">12/14 新字 8 个（在我左右和也又才）各 10 个；12/15 四偏旁各 1 行；12/16 八字回练；12/17 七字（在我左右和也才）；12/18 家长原话"没有完成练字"。</div>
+<div class="ov-row"><span class="ov-name">阅读</span><div class="ov-main"><div class="ov-bar"><div class="ov-fill err" style="width:20%"></div></div><div class="ov-num"><b>1/5 天</b>（12/14–12/16 连续三天空白）</div></div></div><div class="ov-sub">12/17 自主阅读绘本 20 分钟，是本周唯一一次记录；12/18 未反馈。另：12/17 她在校讲的故事来自课外书，说明阅读在做、只是没记。</div>
+<div class="ov-row"><span class="ov-name">睡眠</span><div class="ov-main"><div class="ov-bar"><div class="ov-fill err" style="width:30%"></div></div><div class="ov-num"><b>3 天有记录，全部 22:20</b></div></div></div><div class="ov-sub">12/15、12/16、12/17 连续三天 22:20，比目标晚 80 分钟；12/14、12/18 未反馈。三天作业都在校完成，晚睡与作业量无关。</div>
+<div class="ov-row"><span class="ov-name">记录率</span><div class="ov-main"><div class="ov-bar"><div class="ov-fill" style="width:100%"></div></div><div class="ov-num"><b>5/5 个工作日</b>均有布置与反馈</div></div></div><div class="ov-sub">这是本月记录质量最好的一周；但周末（12/19–12/20）无记录，剪窗花作品待反馈。</div>
+</div>
+
+<div class="sec-title"><span class="no">2</span>学习节奏与量化<small>每日单页／练习册红叉数</small></div>
+<div class="card"><div class="chart">
+<div class="bar-col"><div class="bar warn" style="height:80px"></div><span class="bar-num">2</span><span class="bar-label">12/14</span></div>
+<div class="bar-col"><div class="bar" style="height:40px"></div><span class="bar-num">1</span><span class="bar-label">12/15</span></div>
+<div class="bar-col"><div class="bar" style="height:40px"></div><span class="bar-num">1</span><span class="bar-label">12/16</span></div>
+<div class="bar-col"><div class="bar warn" style="height:120px"></div><span class="bar-num">3</span><span class="bar-label">12/17</span></div>
+<div class="bar-col"><div class="bar err" style="height:160px"></div><span class="bar-num">4</span><span class="bar-label">12/18</span></div>
+<div class="bar-col"><div class="bar warn" style="height:14px"></div><span class="bar-num">1</span><span class="bar-label">阅读</span></div>
+</div><p style="font-size:12px;color:var(--sub);margin-top:18px;">这一周最有意思的地方是两条曲线的方向相反：<b>考试卷在往上走</b>（12/14 一单元 100 分、12/16 两张 100 分），<b>日常单页的红叉也在往上走</b>（2→1→1→3→4）。最后一列的"1"是本周唯一的阅读记录——它不该和错题挤在同一张图上，这本身就是问题。</p></div>
+
+<div class="sec-title"><span class="no">3</span>睡眠记录<small>目标21:00入睡 · 连续三天22:20</small></div>
+<div class="card"><div class="sleep">
+<div class="yline" style="bottom:0;"><span>21:00</span></div>
+<div class="yline" style="bottom:33%;"><span>21:30</span></div>
+<div class="yline" style="bottom:67%;"><span>22:00</span></div>
+<div class="yline" style="bottom:100%;"><span>22:30</span></div>
+<div class="goal" style="bottom:0;"></div><div class="goal-tag">目标21:00</div>
+<div class="dot" style="left:22%;bottom:89%;"><span class="t">12/15 22:20</span></div>
+<div class="dot" style="left:46%;bottom:89%;"><span class="t">12/16 22:20</span></div>
+<div class="dot" style="left:70%;bottom:89%;"><span class="t">12/17 22:20</span></div>
+</div><p style="font-size:12px;color:var(--sub);margin-top:42px;">三天一模一样的时间，是最值得注意的信号——<b>不是某天耽误了，而是每天固定晚 80 分钟</b>。而这三天里，12/15 回家只有 1 行偏旁＋3 道题，12/16 书面作业全部在校完成，12/17 作业同样在校完成。<b>作业量解释不了这 80 分钟，流程才解释得了</b>。本周已据此产出《放学后时间表（18:10–21:00）》，下周开始只看一个数：21:00 有没有关灯。</p></div>
+
+<div class="sec-title"><span class="no">4</span>习惯状态观察<small>保持 / 待改进</small></div>
+<div class="hab">
+<div class="card keep"><h4>保持项</h4><ul>
+<li>12/14 卷面上出现<b>她自己圈画的关键词</b>——"先读懂题再动笔"第一次进了动作里</li>
+<li>12/16 <b>同日两张卷子 100 分</b>＋老师表扬信，本学期第一次</li>
+<li>12/16 听写三组全对（红勾＋波浪线），12/17 听写全对——连续两轮零错</li>
+<li>12/17 <b>看图写话独立说了第二个版本</b>：有拟声（叽叽喳喳）有拟人（大树弯着腰、打招呼）</li>
+<li>12/17 生字本 <b>13 个字声调全部标对</b>，笔顺笔画数也写清</li>
+<li>12/14 没被选上情景剧，12/16 就上台演了小鸟裁判——从失落到补上</li>
+<li>12/16 作业之外主动预习《两件宝》，"玩着就能背"</li>
+<li>12/17 阅读恢复 20 分钟，在连续三天 22:20 的背景下没放弃</li>
+</ul></div>
+<div class="card fix"><h4>待改进项</h4><ul>
+<li><b>"算完就停"三次</b>：12/14 漏符号 2 处、12/17 14−3○12、12/18 0+4=□−4</li>
+<li><b>0+4=□−4 连错两天</b>（12/17、12/18）——指出后第二天照错，档案首例</li>
+<li><b>"当天会、隔天不会"两次</b>：△○□ 思维题（12/17 全对／12/18 不会）、0+4=□−4</li>
+<li><b>"口偏大"三次</b>：12/16 左/右下部、12/17 略收、12/18 "和"的口又大</li>
+<li>"我"的<b>斜钩</b>连续三次被点（12/16、12/17、12/18）；12/18 新增"又"的撇捺角度太小</li>
+<li><b>拼音的分界</b>：有范字全对、无范字错（12/16 "蓝"写成 lǎn）</li>
+<li><b>连续三天 22:20</b>；阅读 12/14–12/16 三天空白；12/18 练字未完成</li>
+</ul></div>
+</div>
+
+<div class="sec-title"><span class="no">5</span>知识薄弱点分析<small>掌握扎实 / 易错点 / 根本原因</small></div>
+<div class="weak">
+<div class="weak-card ok"><h4>一次性正确率<span style="font-size:11px;background:#389E0D;color:#fff;padding:1px 8px;border-radius:10px;">掌握扎实</span></h4><p>12/14 一单元卷 100 分；12/16 语文第六单元 100 分、数学单元达标检测（二）100 分；12/16 听写三组全对、12/17 听写全对；12/16 口算本 30 题全红勾。</p><div class="why"><b>根本原因：</b>"坐下来慢慢做一份卷子"这个场景她已经稳了。会做的题一次做对，已经不需要额外提醒。</div></div>
+<div class="weak-card ok"><h4>书写与卷面<span style="font-size:11px;background:#389E0D;color:#fff;padding:1px 8px;border-radius:10px;">已见效</span></h4><p>12/17 家长反馈两份卷子"卷面很干净"；12/15 四偏旁"书写比较规范"（妈妈全程陪写）；12/16 生字"书写认真"、听写"结构比较规范"。</p><div class="why"><b>根本原因：</b>有格线参照、写得慢的时候结构是稳的——问题集中在"写得快、字多"的场合，不是能力不够，是速度一上来就放弃控制。</div></div>
+<div class="weak-card hot"><h4>"算完就停"：不填符号、不回头<span style="font-size:11px;background:#C93C40;color:#fff;padding:1px 8px;border-radius:10px;">三次</span></h4><p>12/14 第64页"在○里填 > < ="漏 2 处；12/17 "14−3○12"符号判错（得数 9 写对）；12/18 "0+4=0−4"。</p><div class="why"><b>根本原因：</b>不是不会比——12/16 第70页六组比大小实际均可判对。得数一落笔，大脑就给了"完成"的信号，题目问的符号没读到。<b>能力有、收口动作没有。</b></div></div>
+<div class="weak-card hot"><h4>拼音：有范字对、没范字错<span style="font-size:11px;background:#C93C40;color:#fff;padding:1px 8px;border-radius:10px;">本周定论</span></h4><p>12/17 生字本 13 个字（hé／yě／yòu／cái／yuè／ér／tóu／lǐ／jiàn／zài／wǒ／zuǒ／yòu）声调全对；12/16 自己写话时"蓝"写成 lǎn（应 lán）。</p><div class="why"><b>根本原因：</b>会标调，但"标调"是抄范字时的事。自由书写时注意力全在"句子怎么写"，声调就成了不检查的部分。<b>缺的不是知识，是"写完回头核声调"这个动作。</b></div></div>
+<div class="weak-card hot"><h4>生字结构：右/下部的"口"总撑满<span style="font-size:11px;background:#C93C40;color:#fff;padding:1px 8px;border-radius:10px;">同类三次</span></h4><p>12/16 "左"下面"工"、"右"下面"口"偏大；12/17 略有收敛；12/18 "和"的口又大了。另"我"的斜钩第三次被点、"又"的撇捺角度太小（新）。</p><div class="why"><b>根本原因：</b>不是每次都没写好，是<b>同一类部件没建立比例概念</b>——凡是右部或下部带"口"的字，一律占满格。这次有一个反证：12/18 "头／我／左／右"四个需多练，但老师给这两页打的是<b>大红勾</b>——说明"通过"和"更好"是两把尺子。</div></div>
+<div class="weak-card plain"><h4>作息：不是作业的问题<span style="font-size:11px;background:#D9D9D6;color:#333;padding:1px 8px;border-radius:10px;">待执行</span></h4><p>12/15、12/16、12/17 连续三天 22:20，而这三天作业都在校课辅完成；12/15 回家只有 1 行偏旁和 3 道题。</p><div class="why"><b>根本原因：</b>18:10 到家到 22:20 之间有 4 小时 10 分，实际需要的事撑死 2 小时 40 分。<b>多出来的 90 分钟不是被谁偷走的，是没有任何一个时点说"现在该干这个"。</b></div></div>
+</div>
+
+<div class="sec-title"><span class="no">6</span>亮点进步<small>值得具体表扬</small></div>
+<div class="card"><ul class="plain-list">
+<li>12/14 卷面上出现她自己圈画的关键词——这是她自己做出来的动作，不是被要求的</li>
+<li>12/16 同日两张卷子 100 分（语文第六单元、数学单元达标检测二）＋老师表扬信「二单元测试满分」</li>
+<li>12/16《龟兔赛跑》上台，角色小鸟裁判——12/14 没被选上，两天后补上</li>
+<li>12/17 看图写话说出第二个版本："大树弯着腰，仿佛在和小鸟打招呼"——拟人＋拟声都用上了</li>
+<li>12/17 两份卷子"卷面很干净，除写话外全对"，听写全对</li>
+<li>12/17 生字本 13 个字声调全对，连笔画数都写清（和8、也3、又2、才4）</li>
+<li>12/16 作业之外主动预习《两件宝》，回家边玩边背</li>
+<li>12/15 视导课《小小的船》答了 4 个问题、宠物积分一次加 4 分——"敢开口"变成了可见的分数</li>
+<li>12/15 感冒了但主动告诉老师"身体不舒服"，而不是硬撑或闹情绪</li>
+<li>12/17 阅读恢复 20 分钟，是 12/14 起连续三天空白后的第一天</li>
+</ul></div>
+
+<div class="sec-title"><span class="no">7</span>深层观察<small>现象 → 本质 → 建议</small></div>
+<div class="ins"><h4>01 考试在涨、日常在退：这是两套状态，不是同一个孩子忽好忽坏</h4><div class="row"><span class="k">现象</span><span>12/14 一单元 100 分、12/16 两张 100 分；同期日常单页红叉 2→1→1→3→4，越往后越多。</span></div><div class="row"><span class="k">本质</span><span>考试有"整份做完、从头到尾"的场，日常单页是"一题接一题、做完就交"。<b>她的问题只在后半段：题与题之间没有停顿，上一题的惯性直接带进下一题。</b>所以卷子满分，单页漏符号。</span></div><div class="row"><span class="k">建议</span><span>不要把"粗心"当结论，它盖住了真相。给她一个可执行的三拍：<b>算得数 → 抬头问"题目要我填什么" → 再动笔</b>。只提醒第二拍，别替她算。</span></div></div>
+<div class="ins"><h4>02 "当天会、隔天不会"出现两次：本周的"全对"要打折看</h4><div class="row"><span class="k">现象</span><span>△+○=8、□+△=7、△+○+□=13 这题 12/17 三步全对（2／6／5），12/18"一开始不会，简单提示后做出来"；0+4=□−4 12/17 指出应填 8，12/18 照错。</span></div><div class="row"><span class="k">本质</span><span>前者的"对"是顺着题面试出来的，没有"三个式子加起来、△○□各出现两次"的结构感；后者的"讲"只讲了答案，没讲"等号两边一样多"。<b>两种情况本质相同：会的是这道题，不是这一类。</b></span></div><div class="row"><span class="k">建议</span><span>判断"会不会"别用当天，用隔天：<b>第二天不提示再问一次</b>。教△○□只教入口（"加起来看看"），教□−4 只问一句"几个减 4 等于 4"。</span></div></div>
+<div class="ins"><h4>03 拼音不是知识问题，是"场景问题"</h4><div class="row"><span class="k">现象</span><span>12/17 生字本 13 个字声调全对；12/16 自由写话"蓝"写成 lǎn；老师 12/17 在班级层面点名"很多同学字会写、拼写不会写，一定要用手指着生字的拼音拼读"。</span></div><div class="row"><span class="k">本质</span><span>抄生字本时，拼音就在她眼前一格一格排着，标调是"照着填"。写话时，注意力全在"句子怎么写"，声调没人管。<b>同一份知识，两个场景两种表现——所以要练的不是知识，是场景里的检查动作。</b></span></div><div class="row"><span class="k">建议</span><span>给一句固定口令：写话一收笔，自己念一句"<b>写完回头，只看声调</b>"。老师那句"用手指着"最该用在自己造句、听写的时候，不是抄范字的时候。</span></div></div>
+<div class="ins"><h4>04 "口偏大"三次：这是比例概念，不是态度</h4><div class="row"><span class="k">现象</span><span>12/16 左/右下部偏大 → 12/17 略收 → 12/18 "和"的口又大；而 12/18 老师给这两页打的是大红勾。</span></div><div class="row"><span class="k">本质</span><span>她不是"这次没写好"，是<b>凡右部或下部带"口"的字，一律把口占满格</b>——这是比例规则没建立，换个字就要重新犯。老师判"通过"是因为笔画对、格没错；家长觉得"需多练"是因为比例不美。<b>两把尺子都对，别混成一句"写得不好"。</b></span></div><div class="row"><span class="k">建议</span><span>一天只纠一个字群：<b>和、右、左、口</b>，一句话"<b>口占半格，不碰格边</b>"，写完用手指点一下口和格边的距离。5 分钟，别再纠"我"和"又"——纠多了等于没纠。</span></div></div>
+<div class="ins"><h4>05 22:20 连续三天，而作业都在学校写完了</h4><div class="row"><span class="k">现象</span><span>12/15、12/16、12/17 三天全部 22:20；12/15 回家只有 1 行偏旁＋3 道题，12/16、12/17 书面作业在校完成。</span></div><div class="row"><span class="k">本质</span><span>18:10 到 22:20 是 4 小时 10 分，实际要做的事只有 6 件、撑死 2 小时 40 分。<b>多出来的 90 分钟不是被谁偷走的，是这一段路没有红绿灯</b>——没有任何一个时点说"现在该干这个"。</span></div><div class="row"><span class="k">建议</span><span>只用三个硬点：<b>18:20 开饭、19:00 坐下、20:30 停笔</b>。20:30 一到没写完也收，写不完就跟老师说。这一条不设，22:20 会一直重复。</span></div></div>
+
+<div class="sec-title"><span class="no">8</span>下阶段改进计划<small>对应薄弱点 · 量化落地</small></div>
+<div class="card"><ul class="todo">
+<li><span class="p p1">P1</span><span><b>比大小三拍：</b>算得数 → 问"题目要我填什么" → 填符号。每天 5 道，家长只提醒第二拍。目标：连续 3 天单页零漏符号。</span></li>
+<li><span class="p p1">P1</span><span><b>方框在减号前：</b>每天 5 道（□−4=4、□−6=2、□−9=1、□−5=0、□−7=6），先口头问"几个减 4 等于 4"，答对再写。目标：0+4=□−4 隔天不提示仍答 8。</span></li>
+<li><span class="p p1">P1</span><span><b>退位减"加回去"：</b>每天 5 道（11−7、12−5、13−6、14−7、15−8、16−9），要求出声说完整句"11 拆成 10 和 1，10−7=3，3+1=4"。目标：一周内 16−9、11−7 不再错。</span></li>
+<li><span class="p p2">P2</span><span><b>"口占半格"专练：</b>只练和、右、左、口 四字，一天一轮 5 分钟，写完点一点口与格边的距离。目标：连续 3 次这四个字的"口"都不碰格边。</span></li>
+<li><span class="p p2">P2</span><span><b>拼音场景化：</b>写完写话自己念"写完回头，只看声调"；每周 5 个常用字（蓝、白、云、飞、风）只标声调不写字。目标：自由书写时声调零错连 2 次。</span></li>
+<li><span class="p p3">P3</span><span><b>时间表执行：</b>18:20 开饭、19:00 坐下、20:30 停笔、20:10 阅读、21:00 关灯。目标：本周 ≥3 晚 21:00 关灯。</span></li>
+<li><span class="p p3">P3</span><span><b>阅读归位：</b>20:10–20:30 固定，5 分钟也算完成。目标 ≥4 天，并记下书名。</span></li>
+<li><span class="p p3">P3</span><span><b>练字合并：</b>不再单列"练字"，改在巩固生字时按练字标准写、写完圈一个最好的。目标：一周 5 天都有书写记录。</span></li>
+</ul></div>
+
+<div class="advice"><div class="tag">给家长的一条建议</div><p>这一周最该表扬的不是那两张 100 分，是 <b>12/14 卷面上她自己的那几笔圈画</b>——分数是结果，圈关键词是动作，动作才能带走。请把这句话具体讲给她听："<b>你自己在题上圈了关键词，这个本事比考 100 分厉害。</b>"<br><br>同时提醒一句：本周两次出现"当天会、隔天不会"，所以<b>"全对"要先打个折看</b>——第二天不提示再问一遍，才知道是真会了还是被带过去的。这不是不信任她，是<b>把"会"的标准定得更实在</b>。<br><br>最后，22:20 不是她一个人的问题：那三天作业都在学校写完了。<b>18:10–19:00 这 50 分钟是大人主导的</b>（谁做饭、几点吃完），这一段守住，后面 19:00–21:00 才有得谈。</p></div>
+
+<div class="foot">数据来源：家长 12 月逐日反馈 · 12/14–12/18 作业照片 · 成长记录<br>本页为 第16周周报（12.14-12.20）<br><a href="../index.html">← 返回学习档案</a></div>
+</div></body></html>
