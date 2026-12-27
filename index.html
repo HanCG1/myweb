@@ -592,6 +592,11 @@
   .task-desc .p.lead{margin-bottom:3px;}
   td .name-sub{display:none;}                       /* 学科列只留"语文/数学" */
   .task-desc .desc-sub{display:block;font-size:11.5px;line-height:1.5;color:var(--sub);margin:0 0 3px;}
+  /* 手机端：缩略图不再并排挤占正文，改为正文下方单独成行 */
+  td.task-cell-td{display:block;}
+  td.task-cell-td .task-cell{width:auto;}
+  td.task-cell-td .img-thumb{margin:9px 6px 0 0;}
+  td.task-cell-td .img-thumb img{height:auto;width:auto;max-height:112px;max-width:46%;}
 }
 .task-desc b{font-weight:700;color:#141412;background:linear-gradient(transparent 68%,rgba(35,131,226,.14) 68%);padding:0 1px;}
 .name-sub{display:block;font-size:11.5px;line-height:1.55;color:var(--sub);font-weight:400;margin-top:3px;}
